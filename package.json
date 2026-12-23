@@ -1,0 +1,22 @@
+{
+  "name": "maskview",
+  "version": "1.0.0",
+  "description": "氏名や電話番号を伏せ、押したときだけ見せるライブラリ",
+  "main": "maskview.js",
+  "unpkg": "maskview.min.js",
+  "jsdelivr": "maskview.min.js",
+  "files": [
+    "maskview.js",
+    "maskview.min.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monou-jp/maskview.git"
+  },
+  "homepage": "https://monou-jp.github.io/maskview/",
+  "author": "門王 (https://monou.jp)",
+  "license": "BSD-3-Clause"
+}
