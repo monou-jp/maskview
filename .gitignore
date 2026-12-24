@@ -1,2 +1,36 @@
-.idea/
+# 依存パッケージ
 node_modules/
+
+# ログ
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# パッケージ作成時のファイル
+*.tgz
+
+# テスト・カバレッジ
+coverage/
+.nyc_output/
+
+# 環境変数
+.env
+.env.*
+
+# エディタ・IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 一時ファイル
+tmp/
+.cache/

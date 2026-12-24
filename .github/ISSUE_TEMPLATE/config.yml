@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 脆弱性の報告
+    url: https://github.com/monou-jp/maskview/security/advisories/new
+    about: 脆弱性は公開の Issue ではなく、こちらから連絡してください
+  - name: デモ・マニュアル
+    url: https://monou-jp.github.io/maskview/
+    about: 使い方はこちら

@@ -1,3 +1,12 @@
 * text=auto eol=lf
 *.bat text eol=crlf
 *.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+
+# 生成物は差分の表示や言語の集計から外す
+dist/** linguist-generated=true
+docs/maskview.js linguist-generated=true
+docs/maskview.min.js linguist-generated=true
+*.min.js -diff

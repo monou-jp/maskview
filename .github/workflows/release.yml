@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run check:dist
+      - name: 版番号がタグと一致するか確かめる
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: リリースを作る
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/maskview.js dist/maskview.min.js dist/maskview.d.ts \
+            --title "MaskView $GITHUB_REF_NAME" \
+            --notes "変更点は [CHANGELOG.md](https://github.com/monou-jp/maskview/blob/main/CHANGELOG.md) を見てください。"

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MaskView いちばん簡単な例</title>
+  <!-- 設定は maskview.js より前に書く（省略可） -->
+  <script>
+    window.MASKVIEW_CONFIG = {
+      seconds: 5,
+      onReveal: function (d) { console.log('表示:', d.label, d.key); }
+    };
+  </script>
+  <!-- head の中で読み込む（defer は付けない） -->
+  <script src="../dist/maskview.js"></script>
+  <style>
+    body { font: 16px/1.8 system-ui, "Noto Sans JP", sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    dt { font-weight: 700; }
+    dd { margin: 0 0 .8rem; }
+  </style>
+</head>
+<body>
+  <h1>いちばん簡単な例</h1>
+  <p>伏せた部分を押すと5秒だけ表示します。Esc キーで全部伏せます。</p>
+  <dl id="card">
+    <dt>氏名</dt>
+    <dd><span data-maskview="name" data-maskview-label="氏名" data-maskview-key="A-001">山田 太郎</span></dd>
+    <dt>電話番号</dt>
+    <dd><span data-maskview="tel" data-maskview-label="電話番号">090-1234-5678</span></dd>
+    <dt>メール</dt>
+    <dd><span data-maskview="email" data-maskview-label="メール">taro@example.jp</span></dd>
+    <dt>住所</dt>
+    <dd><span data-maskview="address" data-maskview-label="住所">兵庫県丹波篠山市北新町41</span></dd>
+    <dt>生年月日</dt>
+    <dd><span data-maskview="date" data-maskview-label="生年月日">1985/04/01</span></dd>
+    <dt>カード番号（末尾4桁だけ残す）</dt>
+    <dd><span data-maskview="last:4" data-maskview-label="カード番号">4111111111111111</span></dd>
+  </dl>
+  <button type="button" data-maskview-toggle="#card">まとめて切り替える</button>
+</body>
+</html>

@@ -1,22 +1,56 @@
 {
   "name": "maskview",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "氏名や電話番号を伏せ、押したときだけ見せるライブラリ",
-  "main": "maskview.js",
-  "unpkg": "maskview.min.js",
-  "jsdelivr": "maskview.min.js",
-  "files": [
-    "maskview.js",
-    "maskview.min.js"
+  "keywords": [
+    "mask",
+    "privacy",
+    "personal-information",
+    "pii",
+    "shoulder-surfing",
+    "個人情報",
+    "マスキング",
+    "のぞき見対策",
+    "vanilla-js"
   ],
-  "scripts": {
-    "test": "node --test"
+  "homepage": "https://monou-jp.github.io/maskview/",
+  "bugs": {
+    "url": "https://github.com/monou-jp/maskview/issues"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/monou-jp/maskview.git"
   },
-  "homepage": "https://monou-jp.github.io/maskview/",
+  "license": "BSD-3-Clause",
   "author": "門王 (https://monou.jp)",
-  "license": "BSD-3-Clause"
+  "main": "dist/maskview.js",
+  "types": "dist/maskview.d.ts",
+  "unpkg": "dist/maskview.min.js",
+  "jsdelivr": "dist/maskview.min.js",
+  "exports": {
+    ".": {
+      "types": "./dist/maskview.d.ts",
+      "default": "./dist/maskview.js"
+    },
+    "./min": "./dist/maskview.min.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/"
+  ],
+  "sideEffects": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check:dist": "node scripts/build.mjs --check",
+    "example": "node examples/server/server.js",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "terser": "^5.51.4"
+  }
 }

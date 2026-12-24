@@ -1,66 +1,381 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MaskView | 氏名や電話番号を伏せ、押したときだけ見せるライブラリ</title><meta name="description" content="受付や事務所の画面を、横からのぞかれても個人情報が見えにくいようにします。押すと表示し、数秒後に自動で伏せます。サーバから取り寄せる方式と、閲覧記録の送信にも対応します。"><link rel="canonical" href="https://monou-jp.github.io/maskview/">
-<meta property="og:type" content="website"><meta property="og:title" content="MaskView | 氏名や電話番号を伏せ、押したときだけ見せるライブラリ"><meta property="og:description" content="受付や事務所の画面を、横からのぞかれても個人情報が見えにくいようにします。押すと表示し、数秒後に自動で伏せます。サーバから取り寄せる方式と、閲覧記録の送信にも対応します。"><meta property="og:url" content="https://monou-jp.github.io/maskview/"><meta property="og:image" content="https://monou-jp.github.io/maskview/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MaskView | 氏名や電話番号を伏せ、押したときだけ見せるライブラリ</title>
+<meta name="description" content="受付や事務所の画面を、横からのぞかれても個人情報が見えにくいようにする JavaScript ライブラリ。押すと表示し、数秒後に自動で伏せます。サーバから取り寄せる方式と、閲覧記録にも対応。依存なし・1ファイル・BSD 3-Clause。">
+<link rel="canonical" href="https://monou-jp.github.io/maskview/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MaskView | 氏名や電話番号を伏せ、押したときだけ見せるライブラリ">
+<meta property="og:description" content="受付や事務所の画面を、横からのぞかれても個人情報が見えにくいようにします。押すと表示し、数秒後に自動で伏せます。">
+<meta property="og:url" content="https://monou-jp.github.io/maskview/">
+<meta property="og:image" content="https://monou-jp.github.io/maskview/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b5c7a">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <style>
-:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a}*{box-sizing:border-box}html{scroll-padding-top:1rem}
-body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
-.top{background:var(--key);color:#fff;padding:2.75rem 0 2.25rem}.top h1{margin:0;font:700 2.5rem/1.2 Consolas,Menlo,monospace}.top p{margin:.6rem 0 0;max-width:46em}.top .t{font-size:1.2rem;font-weight:700}.top .meta{font-size:.92rem;opacity:.9}.top nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.top a{color:#fff}
-.lay{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.5rem}.toc{position:sticky;top:1rem;align-self:start;margin-top:3rem;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}.toc a,main a,footer a{color:var(--key)}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
-h2{font-size:1.45rem;line-height:1.4;margin:3rem 0 .9rem}li{margin:.3rem 0}pre{margin:0;padding:.8rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.45rem;font:.88rem/1.7 Consolas,Menlo,monospace}code{font-family:Consolas,Menlo,monospace}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
-.scroll,.shot{overflow-x:auto}.flow{width:100%;min-width:42rem;display:block}figure{margin:0 0 2rem}figcaption{font-weight:700;margin-bottom:.5rem}.shot img{display:block;max-width:100%;height:auto}
-dl{margin:0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:14rem 1fr;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0}.cmds p{margin:0 0 .3rem}.cmds>div{margin-bottom:1.1rem}
-footer{margin-top:4rem!important;padding-top:1.5rem!important;padding-bottom:2.5rem!important;border-top:1px solid var(--line);color:var(--sub)}a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-@media(max-width:52rem){.lay{display:block}.toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.3rem 1rem}dl div{grid-template-columns:1fr;gap:0}.shot img{max-width:none;width:46rem}.top h1{font-size:2rem}}
-.demo{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1.5rem;overflow:hidden}.demo>div{padding:1.25rem}.demo>.live{border-top:1px solid var(--line)}
-.demo p{margin:.2rem 0 .8rem}.demo>div>:last-child{margin-bottom:0}
-table{border-collapse:collapse;width:100%;font-size:.95rem;margin:0 0 1rem}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:var(--soft)}
-.scroll{overflow-x:auto}.live label{display:block;margin:0 0 .8rem;font-weight:700}.live input:not([type=checkbox]):not([type=file]):not([type=hidden]):not(.warekiinput-pick),.live textarea,.live select{display:block;width:100%;max-width:26rem;font:inherit;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem;background:#fff;color:inherit}
-.live input,.live textarea,.live select{font-weight:400!important}.chips{margin-top:.9rem}.live textarea{max-width:none}.live fieldset{border:1px solid var(--line);border-radius:.35rem;margin:0 0 .8rem}.live fieldset label{display:inline-block;font-weight:400;margin-right:1rem}
-.live [aria-invalid=true]{border-color:#b3261e!important}
-.live>button,.live form>button,.ctl button,.chips button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}.chips button,.ctl button{background:#fff;color:var(--key)}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-.ctl{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:end;margin-top:1rem!important}.ctl label{margin:0}.err{color:#b3261e;font-weight:700}
-output{display:block;white-space:pre-wrap;font-family:Consolas,Menlo,monospace;font-size:.9rem}
-.sheet{border:1px dashed var(--line);padding:1rem;margin-top:.8rem}
-.demo pre{border-radius:0}.start li{margin:.8rem 0}
-.demo h3{font-size:1.15rem;margin:0 0 .3rem}.demo .flow{min-width:0}.live .sheet button,.live li button{font:inherit;padding:.25rem .8rem;border:1px solid var(--key);background:#fff;color:var(--key);border-radius:.35rem;cursor:pointer}
-.top h1{font-family:inherit}.shot.js img{border:1px solid var(--line);border-radius:.5rem}.shot.js img{max-width:100%;width:auto}</style>
-<script>window.MASKVIEW_CONFIG={seconds:5};document.addEventListener('maskview:reveal',function(e){var l=document.getElementById('log'),i=document.createElement('li');i.textContent=new Date().toLocaleTimeString('ja-JP')+' '+e.detail.label+(e.detail.key?'（'+e.detail.key+'）':'')+' を表示';l.prepend(i);while(l.children.length>5)l.lastChild.remove()});</script>
-<script src="maskview.js"></script></head><body>
-<header class="top"><div class="w"><h1>MaskView</h1><p class="t">氏名や電話番号を伏せ、押したときだけ見せるライブラリ</p><p>受付や事務所の画面を、横からのぞかれても個人情報が見えにくいようにします。押すと表示し、数秒後に自動で伏せます。サーバから取り寄せる方式と、閲覧記録の送信にも対応します。</p><p class="meta">依存ライブラリなし / 1ファイル（圧縮版 約7KB） / BSD 3-Clause</p><nav><a href="#demo">この場で試す</a><a href="https://github.com/monou-jp/maskview">GitHub</a><a href="maskview.min.js" download>圧縮版をダウンロード</a></nav></div></header>
-<div class="w lay"><nav class="toc" aria-label="目次"><a href="#use">こんなときに</a><a href="#flow">使い方の流れ</a><a href="#demo">試す</a><a href="#screen">画面の例</a><a href="#feat">できること</a><a href="#start">導入のしかた</a><a href="#options">指定できる項目</a><a href="#api">JavaScript から使う</a><a href="#notes">注意点</a><a href="#env">動作環境</a></nav><main>
-<h2 id="use">こんなときに</h2><ul><li>受付の画面が、来た人から見えてしまう</li><li>画面を見せながら説明するとき、ほかの人の情報を隠したい</li><li>画面写真を撮るときに、個人情報を伏せたい</li><li>誰がいつ見たかを記録したい</li></ul>
-<h2 id="flow">使い方の流れ</h2><div class="scroll"><img class="flow" src="img/flow.svg" alt="読み込む（maskview.js を head で読み込む） → 伏せ方を書く（data-maskview=&quot;tel&quot; のように書く） → 押して表示（数秒たつと、自動でまた伏せる）"></div>
-<h2 id="demo">試す</h2><section class="demo"><div><h3>患者一覧</h3><p>伏せた部分を押すと5秒だけ表示します。Tabキーで移動し、Enterでも切り替えられます。</p></div><div class="live"><div class="scroll"><table id="list">
-  <thead><tr><th>番号</th><th>氏名</th><th>生年月日</th><th>電話</th><th>住所</th></tr></thead>
+:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--tint:#eef5f8;--key:#0b5c7a;--key-dark:#08445b;--warn:#b3261e;--hl:#fff1c2}
+*{box-sizing:border-box}html{scroll-padding-top:1rem;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--key)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+code,pre{font-family:Consolas,Menlo,monospace}
+:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere;font-size:.92em}
+pre{margin:0 0 1rem;padding:.9rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.5rem;font-size:.88rem;line-height:1.7}
+pre .c{color:#8fa5b5}
+h2{font-size:1.6rem;line-height:1.4;margin:4.5rem 0 1rem;padding-top:.2rem}
+h2 small{display:block;font-size:.8rem;color:var(--key);letter-spacing:.12em;font-weight:700;text-transform:uppercase}
+h3{font-size:1.15rem;margin:2rem 0 .5rem}
+p,ul,ol{margin:0 0 1rem}li{margin:.25rem 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:0 0 1rem}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:var(--soft);white-space:nowrap}td:first-child>code{white-space:nowrap}
+.scroll{overflow-x:auto;margin:0 0 1rem}.scroll table{margin:0}
+.lead{font-size:1.08rem}.sub{color:var(--sub)}
+
+/* hero */
+.top{background:linear-gradient(135deg,#0b5c7a 0%,#0a4a63 100%);color:#fff;padding:3.5rem 0 3rem}
+.top .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+.top h1{margin:0;font-size:3rem;line-height:1.1;letter-spacing:.01em}
+.top .t{font-size:1.35rem;font-weight:700;margin:.8rem 0 .6rem;line-height:1.5}
+.top p{margin:.4rem 0}
+.top .meta{font-size:.92rem;opacity:.9;margin-top:1rem}
+.cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+.btn{display:inline-block;padding:.55rem 1.2rem;border-radius:.4rem;font-weight:700;text-decoration:none;border:2px solid #fff;color:#fff}
+.btn.p{background:#fff;color:var(--key)}
+.hero-card{background:#fff;color:var(--ink);border-radius:.8rem;padding:1.2rem 1.3rem;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.hero-card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem}
+.hero-card dt{font-weight:700;color:var(--sub);font-size:.9rem;padding-top:.1rem}.hero-card dd{margin:0}
+.hero-card p{margin:.9rem 0 0;font-size:.85rem;color:var(--sub)}
+
+/* layout */
+.lay{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.5rem}
+.toc{position:sticky;top:1rem;align-self:start;margin-top:4.5rem;display:flex;flex-direction:column;gap:.3rem;font-size:.93rem}
+.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+main{min-width:0}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:0 0 1rem}
+.card{border:1px solid var(--line);border-radius:.6rem;padding:1rem 1.1rem;background:#fff}
+.card h3{margin:0 0 .35rem;font-size:1.05rem}.card p{margin:0;font-size:.95rem}
+.ps{display:grid;grid-template-columns:1fr auto 1fr;gap:.8rem;align-items:stretch;margin:0 0 .9rem}
+.ps>div{border-radius:.6rem;padding:.8rem 1rem}.ps .q{background:var(--soft)}.ps .a{background:var(--tint);border-left:4px solid var(--key)}
+.ps .arw{align-self:center;color:var(--key);font-weight:700;font-size:1.3rem}
+.ps b{display:block;font-size:.8rem;color:var(--sub);letter-spacing:.05em}
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.use{border:1px solid var(--line);border-radius:.7rem;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.use img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--soft)}
+.use div{padding:.9rem 1.1rem 1.1rem}.use h3{margin:0 0 .3rem;font-size:1.08rem}.use p{margin:0;font-size:.95rem}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.9rem}
+.feat .card h3::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--key);margin-right:.5rem;vertical-align:.12em}
+
+/* demo */
+.demo{border:1px solid var(--line);border-radius:.6rem;margin:0 0 1.5rem;overflow:hidden}
+.demo>div{padding:1.1rem 1.25rem}.demo>.live{border-top:1px solid var(--line)}
+.demo h3{margin:0 0 .3rem}.demo p{margin:.2rem 0 .8rem}.demo pre{border-radius:0;margin:0}
+.live button{font:inherit;padding:.35rem 1rem;border:1px solid var(--key);background:#fff;color:var(--key);border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}
+.live button[aria-pressed=true]{background:var(--key);color:#fff}
+.log{font-size:.9rem;color:var(--sub);margin:.5rem 0 0;padding-left:1.3rem;min-height:1.5rem}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:.3rem;padding:0 .4rem;font-size:.85em;background:#fff;line-height:1.5}
+[data-maskview-error]{color:var(--warn)}
+
+figure{margin:0 0 1.5rem}figcaption{font-weight:700;margin-bottom:.5rem}
+.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem}
+.diagram{overflow-x:auto;margin:0 0 1rem}.diagram img{display:block;width:100%;min-width:40rem;height:auto}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:2.6rem;margin:0 0 1.2rem}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--key);color:#fff;font-weight:700;text-align:center;line-height:1.8rem}
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap;margin:0 0 .6rem}
+.note{border-left:4px solid var(--warn);background:#fdf3f2;padding:.8rem 1rem;border-radius:0 .5rem .5rem 0;margin:0 0 1rem}
+.note.ok{border-color:var(--key);background:var(--tint)}
+details{border:1px solid var(--line);border-radius:.5rem;padding:.6rem 1rem;margin:0 0 .6rem}
+summary{cursor:pointer;font-weight:700}details[open] summary{margin-bottom:.5rem}details p:last-child{margin-bottom:0}
+
+footer{margin-top:5rem;padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--sub);font-size:.9rem}
+footer p{margin:.3rem 0}
+
+@media (max-width:56rem){
+  .top .w{grid-template-columns:1fr}.top h1{font-size:2.3rem}
+  .lay{display:block}.toc{position:static;margin-top:2rem;flex-direction:row;flex-wrap:wrap;gap:.2rem 1rem}
+  .ps{grid-template-columns:1fr;gap:.3rem;margin-bottom:1.4rem}.ps .arw{justify-self:center;transform:rotate(90deg);line-height:1}.uses{grid-template-columns:1fr}
+  h2{margin-top:3.5rem}
+}
+@media print{.toc,.cta,.demo{display:none}}
+</style>
+<script>
+window.MASKVIEW_CONFIG = { seconds: 5 };
+// 閲覧の記録を、この画面の中だけに表示する（実際には sendBeacon などでサーバへ送る）
+['reveal', 'hide', 'error'].forEach(function (type) {
+  document.addEventListener('maskview:' + type, function (e) {
+    var log = e.target.closest('.demo') && e.target.closest('.demo').querySelector('.log');
+    if (!log) return;
+    var d = e.detail, li = document.createElement('li');
+    var what = { reveal: 'を表示', hide: 'を伏せた（' + ({ user: '押した', timer: '時間切れ', blur: '窓を離れた', key: 'Esc キー', print: '印刷', api: 'プログラム' }[d.reason] || d.reason) + '）', error: 'の取得に失敗' }[type];
+    li.textContent = new Date().toLocaleTimeString('ja-JP') + '　' + d.label + (d.key ? '（' + d.key + '）' : '') + ' ' + what;
+    log.prepend(li);
+    while (log.children.length > 4) log.lastChild.remove();
+  });
+});
+</script>
+<script src="maskview.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="w">
+    <div>
+      <h1>MaskView</h1>
+      <p class="t">氏名や電話番号を伏せ、<br>押したときだけ見せる。</p>
+      <p>受付や事務所の画面を、横からのぞかれても個人情報が見えにくいようにする JavaScript ライブラリです。HTML に属性を1つ足すだけで使えます。</p>
+      <div class="cta">
+        <a class="btn p" href="#demo">この場で試す</a>
+        <a class="btn" href="#start">導入のしかた</a>
+        <a class="btn" href="https://github.com/monou-jp/maskview">GitHub</a>
+      </div>
+      <p class="meta">依存ライブラリなし ／ 1ファイル ／ TypeScript 型定義つき ／ BSD 3-Clause</p>
+    </div>
+    <div class="hero-card" aria-label="見本">
+      <dl>
+        <dt>氏名</dt><dd><span data-maskview="name" data-maskview-label="氏名">見本 太郎</span></dd>
+        <dt>電話</dt><dd><span data-maskview="tel" data-maskview-label="電話番号">090-0000-1234</span></dd>
+        <dt>メール</dt><dd><span data-maskview="email" data-maskview-label="メール">mihon@example.jp</span></dd>
+        <dt>住所</dt><dd><span data-maskview="address" data-maskview-label="住所">兵庫県丹波篠山市見本町1-2</span></dd>
+      </dl>
+      <p>↑ 押すと5秒だけ表示します</p>
+    </div>
+  </div>
+</header>
+
+<div class="w lay">
+<nav class="toc" aria-label="目次">
+  <a href="#problem">解決できること</a>
+  <a href="#use">使われる場面</a>
+  <a href="#flow">使い方の流れ</a>
+  <a href="#demo">試す</a>
+  <a href="#feat">できること</a>
+  <a href="#start">導入のしかた</a>
+  <a href="#options">指定できる項目</a>
+  <a href="#modes">伏せ方</a>
+  <a href="#api">JavaScript から使う</a>
+  <a href="#server">サーバから取り寄せる</a>
+  <a href="#notes">注意点</a>
+  <a href="#faq">よくある質問</a>
+  <a href="#env">動作環境</a>
+</nav>
+<main>
+
+<h2 id="problem"><small>Problem</small>解決できること</h2>
+<p class="lead">業務の画面には、氏名・電話番号・住所などが並びます。でも、その画面は担当者だけが見ているとは限りません。</p>
+<div class="ps"><div class="q"><b>困りごと</b>受付の画面が、カウンター越しに来た人から見えてしまう</div><div class="arw" aria-hidden="true">→</div><div class="a"><b>MaskView なら</b>ふだんは伏せておき、必要なときだけ押して表示。数秒で自動的に伏せ直す</div></div>
+<div class="ps"><div class="q"><b>困りごと</b>会議や研修で画面を映すと、関係ない人の情報まで見えてしまう</div><div class="arw" aria-hidden="true">→</div><div class="a"><b>MaskView なら</b>伏せたまま説明できる。窓を切り替えた瞬間にも自動で伏せる</div></div>
+<div class="ps"><div class="q"><b>困りごと</b>マニュアル用の画面写真に、個人情報が写り込む</div><div class="arw" aria-hidden="true">→</div><div class="a"><b>MaskView なら</b>伏せた状態のまま撮影・印刷できる（既定で伏せたまま印刷）</div></div>
+<div class="ps"><div class="q"><b>困りごと</b>誰がいつ、誰の情報を見たのか分からない</div><div class="arw" aria-hidden="true">→</div><div class="a"><b>MaskView なら</b>「表示した」ことをイベントで受け取れる。サーバ方式なら、止められない記録をサーバ側に残せる</div></div>
+
+<h2 id="use"><small>Use cases</small>使われる場面</h2>
+<div class="uses">
+  <article class="use"><img src="img/photos/reception.webp" alt="病院の受付カウンター" width="960" height="600" loading="lazy"><div><h3>病院・診療所の受付</h3><p>患者一覧の氏名・生年月日・電話を伏せておき、確認するときだけ押して表示。</p></div></article>
+  <article class="use"><img src="img/photos/counter.webp" alt="店舗のカウンターでタブレットを操作する人" width="960" height="600" loading="lazy"><div><h3>店舗・窓口のカウンター</h3><p>予約や会員情報の画面を、お客様の目線から守ります。</p></div></article>
+  <article class="use"><img src="img/photos/office.webp" alt="事務所でノートパソコンを使う人" width="960" height="600" loading="lazy"><div><h3>事務所・共有スペース</h3><p>人が行き来する場所でも、顧客情報をのぞかれにくくします。席を離れたら Esc で一括で伏せられます。</p></div></article>
+  <article class="use"><img src="img/photos/meeting.webp" alt="大きな画面を使った会議" width="960" height="600" loading="lazy"><div><h3>会議・研修・画面共有</h3><p>実データの画面を映しながら、個人情報を見せずに説明できます。</p></div></article>
+</div>
+
+<h2 id="flow"><small>How it works</small>使い方の流れ</h2>
+<div class="diagram"><img src="img/flow.svg" alt="1. 読み込む（maskview.js を head の中で読み込む）→ 2. 伏せ方を書く（data-maskview=&quot;tel&quot; のように属性を足す）→ 3. 押して表示（数秒たつと、自動でまた伏せる）" width="960" height="170"></div>
+
+<h2 id="demo"><small>Demo</small>試す</h2>
+<section class="demo">
+  <div><h3>患者一覧</h3><p>伏せた部分を押すと5秒だけ表示します。<span class="kbd">Tab</span> で移動し <span class="kbd">Enter</span> でも切り替えられます。<span class="kbd">Esc</span> で全部伏せます。</p></div>
+  <div class="live">
+    <div class="scroll"><table id="list">
+      <thead><tr><th>番号</th><th>氏名</th><th>生年月日</th><th>電話</th><th>住所</th></tr></thead>
+      <tbody>
+        <tr><td><span data-maskview="id" data-maskview-label="患者番号">00012345</span></td><td><span data-maskview="name" data-maskview-label="氏名" data-maskview-key="12345">見本 太郎</span></td><td><span data-maskview="date" data-maskview-label="生年月日">1985/04/01</span></td><td><span data-maskview="tel" data-maskview-label="電話番号">090-0000-1234</span></td><td><span data-maskview="address" data-maskview-label="住所">兵庫県丹波篠山市見本町1-2</span></td></tr>
+        <tr><td><span data-maskview="id" data-maskview-label="患者番号">00012346</span></td><td><span data-maskview="name" data-maskview-label="氏名" data-maskview-key="12346">例示 花子</span></td><td><span data-maskview="date" data-maskview-label="生年月日">昭和60年4月1日</span></td><td><span data-maskview="tel" data-maskview-label="電話番号">079-000-5678</span></td><td><span data-maskview="address" data-maskview-label="住所">大阪府大阪市北区見本3-4</span></td></tr>
+      </tbody>
+    </table></div>
+    <button type="button" data-maskview-toggle="#list">まとめて切り替える</button>
+    <p class="sub" style="margin:0">閲覧の記録（この画面の中だけ）</p>
+    <ol class="log"></ol>
+  </div>
+<pre><code>&lt;td&gt;&lt;span data-maskview="name" data-maskview-label="氏名" data-maskview-key="12345"&gt;見本 太郎&lt;/span&gt;&lt;/td&gt;
+&lt;td&gt;&lt;span data-maskview="tel" data-maskview-label="電話番号"&gt;090-0000-1234&lt;/span&gt;&lt;/td&gt;
+<span class="c">...</span>
+&lt;button type="button" data-maskview-toggle="#list"&gt;まとめて切り替える&lt;/button&gt;</code></pre>
+</section>
+
+<section class="demo">
+  <div><h3>サーバから取り寄せる方式</h3><p>この例では、HTML に実際の値は書かれていません（ソースを表示して確かめてください）。押したときに <code>demo-api/</code> のファイルを取り寄せて表示します。</p></div>
+  <div class="live">
+    <p>氏名: <span data-maskview data-maskview-src="demo-api/name-1.txt" data-maskview-label="氏名" data-maskview-key="1">見●●●</span>
+       電話: <span data-maskview data-maskview-src="demo-api/tel-1.txt" data-maskview-label="電話番号" data-maskview-key="1">●●●-●●●●-1234</span>
+       メール: <span data-maskview data-maskview-src="demo-api/email-1.txt" data-maskview-label="メール" data-maskview-key="1">m●●●●@example.jp</span>
+       失敗する例: <span data-maskview data-maskview-src="demo-api/not-found.txt" data-maskview-label="存在しない項目">●●●●●</span></p>
+    <ol class="log"></ol>
+  </div>
+<pre><code>&lt;span data-maskview data-maskview-src="/api/patients/1/tel" data-maskview-label="電話番号"&gt;●●●-●●●●-1234&lt;/span&gt;</code></pre>
+</section>
+
+<h3>画面の例</h3>
+<figure><figcaption>ふだんの表示</figcaption><div class="shot"><img src="img/masked.png" alt="患者一覧。氏名・生年月日・電話・住所が一部だけ残して伏せられている" width="1120" height="232" loading="lazy"></div></figure>
+<figure><figcaption>氏名を押したとき</figcaption><div class="shot"><img src="img/shown.png" alt="患者一覧。押した氏名だけが黄色い背景で表示されている" width="1120" height="232" loading="lazy"></div></figure>
+
+<h2 id="feat"><small>Features</small>できること</h2>
+<div class="feat">
+  <div class="card"><h3>項目に合わせた伏せ方</h3><p>氏名・電話・メール・住所・番号・日付など。伏せた長さを固定にして、文字数からも推測されにくくします。</p></div>
+  <div class="card"><h3>自動で伏せ直す</h3><p>表示してから一定時間（既定10秒）たったとき、別のタブや窓に移ったとき、<span class="kbd">Esc</span> を押したときに伏せます。</p></div>
+  <div class="card"><h3>サーバから取り寄せる方式</h3><p>実際の値を HTML に置かず、押したときにだけ取りに行けます。権限の確認と記録はサーバ側で。</p></div>
+  <div class="card"><h3>閲覧の記録</h3><p>表示・伏せ直し・失敗をイベントで受け取れます。伏せ直した理由（時間切れ・窓を離れた など）も分かります。</p></div>
+  <div class="card"><h3>まとめて切り替え</h3><p>範囲を指定したボタンで、一覧をまとめて表示・伏せる。押された状態は <code>aria-pressed</code> で伝えます。</p></div>
+  <div class="card"><h3>印刷にも対応</h3><p>既定では伏せたまま印刷。設定で「印刷時だけ表示」にもできます。</p></div>
+  <div class="card"><h3>キーボード・読み上げ</h3><p>Tab で移動、Enter / Space で切り替え。読み上げ用の項目名も付けられます。</p></div>
+  <div class="card"><h3>画面の更新に追従</h3><p>後から足した行や、React・Vue などで書き換わった値も自動で伏せ直します。</p></div>
+  <div class="card"><h3>CSP に対応</h3><p>nonce を使った厳しい Content-Security-Policy の下でも動きます。</p></div>
+  <div class="card"><h3>独自の伏せ方</h3><p>郵便番号や会員番号など、自分の形式に合わせた伏せ方を足せます。</p></div>
+  <div class="card"><h3>依存なし・小さい</h3><p>1ファイルだけ。ビルドの仕組みがなくても、<code>&lt;script&gt;</code> で読み込むだけで使えます。</p></div>
+  <div class="card"><h3>Node.js でも伏せられる</h3><p><code>mask()</code> はサーバ側でも使えるので、伏せた文字をサーバで作れます。</p></div>
+</div>
+
+<h2 id="start"><small>Getting started</small>導入のしかた</h2>
+<ol class="steps">
+  <li><strong>ファイルを用意する</strong>（どれか1つ）
+    <ul>
+      <li><a href="maskview.min.js" download>maskview.min.js</a> をダウンロードして、サイトの中に置く（業務システム・外部に接続できない環境はこちら）</li>
+      <li>CDN から読み込む: <code>https://cdn.jsdelivr.net/gh/monou-jp/maskview@1.1.0/dist/maskview.min.js</code></li>
+      <li>npm で入れる: <code>npm install github:monou-jp/maskview</code></li>
+    </ul>
+  </li>
+  <li><strong>head の中で読み込む</strong>（<code>defer</code> は付けない。伏せる前の値が一瞬見えるのを防ぐため）
+<pre><code>&lt;script src="maskview.min.js"&gt;&lt;/script&gt;</code></pre></li>
+  <li><strong>伏せたい部分に属性を足す</strong>
+<pre><code>&lt;span data-maskview="name" data-maskview-label="氏名"&gt;山田太郎&lt;/span&gt;
+&lt;span data-maskview="tel"  data-maskview-label="電話番号"&gt;090-1234-5678&lt;/span&gt;
+&lt;button type="button" data-maskview-toggle&gt;表示を切り替える&lt;/button&gt;</code></pre></li>
+</ol>
+<p>バンドラ（Vite・webpack など）を使う場合:</p>
+<pre><code>import MaskView from 'maskview';   <span class="c">// 読み込んだ時点で画面の [data-maskview] を伏せる</span></code></pre>
+<p class="sub">body の最後や <code>defer</code> で読み込む場合は、自分の CSS に <code>[data-maskview]:not([data-maskview-state]){visibility:hidden}</code> を書いておくと、伏せる前の一瞬の表示を防げます。</p>
+
+<h2 id="options"><small>Attributes</small>指定できる項目</h2>
+<div class="scroll"><table>
+  <thead><tr><th>属性</th><th>既定値</th><th>内容</th></tr></thead>
   <tbody>
-    <tr><td><span data-maskview="id" data-maskview-label="患者番号">00012345</span></td><td><span data-maskview="name" data-maskview-label="氏名" data-maskview-key="12345">見本 太郎</span></td><td><span data-maskview="date" data-maskview-label="生年月日">1985/04/01</span></td><td><span data-maskview="tel" data-maskview-label="電話番号">090-0000-1234</span></td><td><span data-maskview="address" data-maskview-label="住所">兵庫県丹波篠山市見本町1-2</span></td></tr>
-    <tr><td><span data-maskview="id" data-maskview-label="患者番号">00012346</span></td><td><span data-maskview="name" data-maskview-label="氏名" data-maskview-key="12346">例示 花子</span></td><td><span data-maskview="date" data-maskview-label="生年月日">昭和60年4月1日</span></td><td><span data-maskview="tel" data-maskview-label="電話番号">079-000-5678</span></td><td><span data-maskview="address" data-maskview-label="住所">大阪府大阪市北区見本3-4</span></td></tr>
+    <tr><td><code>data-maskview</code></td><td><code>all</code></td><td>伏せ方（<a href="#modes">下の表</a>）。この属性がある要素が対象になります</td></tr>
+    <tr><td><code>data-maskview-label</code></td><td><code>非表示の項目</code></td><td>読み上げ用の項目名。イベントにも渡します</td></tr>
+    <tr><td><code>data-maskview-src</code></td><td>なし</td><td>押したときに値を取りに行く URL。返ってきた本文（テキスト）を表示します。要素の中身は「伏せた文字」として表示します</td></tr>
+    <tr><td><code>data-maskview-key</code></td><td>なし</td><td>記録用の番号（患者番号など）。イベントに渡します</td></tr>
+    <tr><td><code>data-maskview-seconds</code></td><td><code>10</code></td><td>自動で伏せるまでの秒数。<code>0</code> で自動では伏せない</td></tr>
+    <tr><td><code>data-maskview-toggle</code></td><td>なし</td><td>まとめて切り替えるボタンに付ける。値は範囲のセレクタ（空なら画面全体）</td></tr>
   </tbody>
 </table></div>
-<button data-maskview-toggle="#list">まとめて切り替える</button>
-<p>閲覧の記録（この画面の中だけ）</p><ol id="log"></ol></div><pre><code>&lt;td&gt;&lt;span data-maskview=&quot;name&quot; data-maskview-label=&quot;氏名&quot; data-maskview-key=&quot;12345&quot;&gt;見本 太郎&lt;/span&gt;&lt;/td&gt;
-&lt;td&gt;&lt;span data-maskview=&quot;tel&quot; data-maskview-label=&quot;電話番号&quot;&gt;090-0000-1234&lt;/span&gt;&lt;/td&gt;
-...
-&lt;button data-maskview-toggle=&quot;#list&quot;&gt;まとめて切り替える&lt;/button&gt;</code></pre></section>
+<p>見た目は CSS 変数で変えられます: <code>--maskview-shown</code>（表示中の背景）、<code>--maskview-shown-fg</code>（表示中の文字色）、<code>--maskview-error</code>（取得失敗の下線）。状態は <code>data-maskview-state</code>（<code>masked</code> / <code>shown</code> / <code>loading</code> / <code>empty</code>）で指定できます。</p>
 
-<h2 id="screen">画面の例</h2><figure><figcaption>ふだんの表示</figcaption><div class="shot js"><img src="img/masked.png" alt="ふだんの表示" loading="lazy"></div></figure><figure><figcaption>氏名を押したとき</figcaption><div class="shot js"><img src="img/shown.png" alt="氏名を押したとき" loading="lazy"></div></figure>
-<h2 id="feat">できること</h2><ul><li>氏名・電話・メール・住所・番号・日付に合わせた伏せ方</li><li>一定時間たったとき、別の窓に移ったときに自動で伏せる</li><li>実際の値をHTMLに置かず、押したときにサーバから取る方式を選べる</li><li>いつ誰の何を見たか、の記録を送るためのイベント</li><li>まとめて表示・まとめて隠すボタン</li><li>既定では、伏せたまま印刷する</li><li>キーボードと読み上げに対応</li></ul>
-<h2 id="start">導入のしかた</h2><ol class="start"><li><a href="maskview.min.js" download>maskview.min.js</a> をダウンロードして、サイトの中に置く</li><li>HTML に次のように書く（ファイル名は、置いたものに合わせる）</li></ol><pre class="solo"><code>&lt;script src=&quot;maskview.js&quot;&gt;&lt;/script&gt;   &lt;!-- head の中。defer は付けない --&gt;
+<h2 id="modes"><small>Modes</small>伏せ方</h2>
+<div class="scroll"><table>
+  <thead><tr><th>伏せ方</th><th>元の値</th><th>伏せた結果</th></tr></thead>
+  <tbody>
+    <tr><td><code>all</code></td><td>なんでも</td><td>●●●●●</td></tr>
+    <tr><td><code>name</code></td><td>山田 太郎</td><td>山●●●</td></tr>
+    <tr><td><code>initial</code></td><td>山田 太郎</td><td>山●● 太●●</td></tr>
+    <tr><td><code>tel</code></td><td>090-1234-5678</td><td>●●●-●●●●-5678</td></tr>
+    <tr><td><code>email</code></td><td>taro@example.jp</td><td>t●●●●@example.jp</td></tr>
+    <tr><td><code>address</code></td><td>兵庫県丹波篠山市北新町41</td><td>兵庫県丹波篠山市●●●●●</td></tr>
+    <tr><td><code>date</code></td><td>1985/04/01、昭和60年4月1日</td><td>1985/●●/●●、昭和60年●●月●●日</td></tr>
+    <tr><td><code>id</code></td><td>00012345</td><td>●●●●345</td></tr>
+    <tr><td><code>first:N</code></td><td>ABCDEFG（<code>first:2</code>）</td><td>AB●●●●</td></tr>
+    <tr><td><code>last:N</code></td><td>4111111111111111（<code>last:4</code>）</td><td>●●●●1111</td></tr>
+  </tbody>
+</table></div>
+<p class="sub">形が合わない値や短すぎる値は、残す部分が多すぎないよう全部伏せます（例: 3桁の番号を <code>id</code> で伏せると ●●●●●）。書き間違えた伏せ方を指定した場合も、値は見せずに全部伏せます。</p>
 
-&lt;span data-maskview=&quot;name&quot; data-maskview-label=&quot;氏名&quot;&gt;山田太郎&lt;/span&gt;
-&lt;span data-maskview=&quot;tel&quot;  data-maskview-label=&quot;電話番号&quot;&gt;090-1234-5678&lt;/span&gt;
-&lt;button data-maskview-toggle&gt;表示を切り替える&lt;/button&gt;</code></pre>
-<p>ファイルを置かずに、CDN から読み込むこともできます。業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。</p><pre class="solo"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monou-jp/maskview@1.0.0/maskview.min.js&quot;&gt;&lt;/script&gt;</code></pre>
-<h2 id="options">指定できる項目</h2><div class="scroll"><table><thead><tr><th>指定</th><th>既定値</th><th>内容</th></tr></thead><tbody><tr><td><code>data-maskview</code></td><td><code>all</code></td><td>伏せ方（下の表）</td></tr><tr><td><code>data-maskview-label</code></td><td><code>非表示の項目</code></td><td>読み上げ用の項目名</td></tr><tr><td><code>data-maskview-src</code></td><td>なし</td><td>押したときに値を取るURL。本文（テキスト）を値として表示する</td></tr><tr><td><code>data-maskview-key</code></td><td>なし</td><td>記録用の番号。患者番号などをイベントに渡す</td></tr><tr><td><code>data-maskview-seconds</code></td><td><code>10</code></td><td>自動で伏せるまでの秒数。<code>0</code> で伏せない</td></tr><tr><td><code>data-maskview-toggle</code>（button）</td><td>なし</td><td>範囲のセレクタ。空なら全体を切り替える</td></tr></tbody></table></div>
-<h2 id="api">JavaScript から使う</h2><pre class="solo"><code>window.MASKVIEW_CONFIG = {          // maskview.js より前に書く
-  seconds: 10, hideOnBlur: true, print: &#x27;mask&#x27;, char: &#x27;●&#x27;,
-  onReveal: d =&gt; navigator.sendBeacon(&#x27;/log/reveal&#x27;, new URLSearchParams({ key: d.key, item: d.label }))
-};
+<h2 id="api"><small>JavaScript API</small>JavaScript から使う</h2>
+<h3>設定</h3>
+<pre><code>window.MASKVIEW_CONFIG = {        <span class="c">// maskview.js より前に書く。後から変えるなら MaskView.configure({...})</span>
+  char: '●',              <span class="c">// 伏せ字</span>
+  seconds: 10,            <span class="c">// 自動で伏せるまでの秒数（0 で自動では伏せない）</span>
+  hideOnBlur: true,       <span class="c">// 別のタブや窓に移ったら伏せる</span>
+  hideKey: 'Escape',      <span class="c">// このキーで全部伏せる（null で無効）</span>
+  print: 'mask',          <span class="c">// 'mask': 伏せたまま印刷 / 'show': 印刷時だけ表示</span>
+  timeout: 15,            <span class="c">// data-maskview-src の取り寄せを諦める秒数</span>
+  headers: null,          <span class="c">// 取り寄せに付けるヘッダ（例: { Authorization: 'Bearer ...' }）</span>
+  allowCrossOrigin: false,<span class="c">// 別オリジンの data-maskview-src を許すか</span>
+  nonce: null,            <span class="c">// CSP の nonce（省略時は script 要素の nonce を使う）</span>
+  onReveal: d =&gt; navigator.sendBeacon('/log/reveal', new URLSearchParams({ key: d.key, item: d.label })),
+  onHide:   d =&gt; {},      <span class="c">// d.reason: 'user' | 'timer' | 'blur' | 'key' | 'print' | 'api'</span>
+  onError:  d =&gt; {}       <span class="c">// d.error</span>
+};</code></pre>
+<h3>関数</h3>
+<div class="scroll"><table>
+  <thead><tr><th>関数</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><code>MaskView.mask(value, mode, char?)</code></td><td>伏せた文字列を返す。Node.js でも使える</td></tr>
+    <tr><td><code>MaskView.showAll(scope?)</code></td><td>範囲の中を全部表示する。<code>scope</code> はセレクタか要素。見つからなければ何もしない</td></tr>
+    <tr><td><code>MaskView.hideAll(scope?)</code></td><td>範囲の中を全部伏せる</td></tr>
+    <tr><td><code>MaskView.get(el)</code></td><td>要素ごとの操作。<code>.show()</code> <code>.hide()</code> <code>.toggle()</code> <code>.shown</code> <code>.state</code></td></tr>
+    <tr><td><code>MaskView.init(root?)</code></td><td>指定した範囲の要素を伏せる（追加された要素は自動で伏せるので、ふつうは不要）</td></tr>
+    <tr><td><code>MaskView.addMode(name, fn)</code></td><td>独自の伏せ方を足す。<code>fn(value, char)</code> が伏せた文字列を返す</td></tr>
+    <tr><td><code>MaskView.configure(config)</code></td><td>設定を後から変える</td></tr>
+  </tbody>
+</table></div>
+<pre><code>MaskView.mask('taro@example.jp', 'email');            <span class="c">// 't●●●●@example.jp'</span>
+MaskView.addMode('zip', (s, c) =&gt; s.slice(0, 3) + '-' + c.repeat(4));
+<span class="c">// &lt;span data-maskview="zip"&gt;669-2300&lt;/span&gt;  →  669-●●●●</span></code></pre>
+<h3>イベント</h3>
+<p>要素から発生し、<code>document</code> まで伝わります。<code>e.detail</code> に <code>key</code>・<code>label</code>・<code>el</code> が入ります。</p>
+<div class="scroll"><table>
+  <thead><tr><th>イベント</th><th>いつ</th><th>detail に加わるもの</th></tr></thead>
+  <tbody>
+    <tr><td><code>maskview:reveal</code></td><td>表示したとき</td><td>—</td></tr>
+    <tr><td><code>maskview:hide</code></td><td>表示中のものを伏せたとき</td><td><code>reason</code></td></tr>
+    <tr><td><code>maskview:error</code></td><td>取り寄せに失敗したとき</td><td><code>error</code></td></tr>
+  </tbody>
+</table></div>
 
-MaskView.mask(&#x27;taro@example.jp&#x27;, &#x27;email&#x27;);   // &#x27;t●●●●@example.jp&#x27;
-MaskView.showAll(&#x27;#list&#x27;); MaskView.hideAll();</code></pre><div class="scroll"><table><thead><tr><th>伏せ方</th><th>例</th></tr></thead><tbody><tr><td><code>all</code></td><td>●●●●●</td></tr><tr><td><code>name</code> / <code>initial</code></td><td>山●●● / 山●● 太●●</td></tr><tr><td><code>tel</code></td><td>●●●-●●●●-5678</td></tr><tr><td><code>email</code></td><td>t●●●●@example.jp</td></tr><tr><td><code>address</code></td><td>兵庫県丹波篠山市●●●●●</td></tr><tr><td><code>date</code></td><td>1985/●●/●●</td></tr><tr><td><code>id</code></td><td>●●●●345</td></tr><tr><td><code>first:2</code> / <code>last:4</code></td><td>先頭・末尾の指定した文字数だけ残す</td></tr></tbody></table></div>
-<h2 id="notes">注意点</h2><ul><li><strong>通常の使い方は「のぞき見対策」です。</strong> 実際の値はHTMLに含まれるため、ソース表示や開発者ツールでは見えます。見せてはいけない人から守る用途には使えません。</li><li>権限で見せ分けたい場合は <code>data-maskview-src</code> を使い、<strong>サーバ側で権限を確認して</strong>ください。HTMLには伏せた文字だけを出します。</li><li>閲覧記録を証跡にする場合は、<code>onReveal</code> ではなく、<code>data-maskview-src</code> のURLを処理するサーバ側で記録してください。ブラウザ側の記録は止められます。</li><li>中身は文字だけの要素に使ってください。リンクやアイコンは文字に置き換わります。</li><li>JavaScriptが無効な環境では、値がそのまま表示されます。</li></ul>
-<h2 id="env">動作環境</h2><p>Chrome・Edge・Firefox・Safari の最近の版を想定しています。Internet Explorer では動きません。動作確認は Chromium で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
-</main></div><footer class="w"><p>BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a></p></footer></body></html>
+<h2 id="server"><small>Server mode</small>サーバから取り寄せる方式</h2>
+<p>ふつうの使い方では、実際の値は HTML の中にあります。<strong>見せてはいけない人から守りたいとき</strong>は、HTML には伏せた文字だけを書き、押されたときにサーバへ値を取りに行く方式を使ってください。</p>
+<div class="diagram"><img src="img/server-flow.svg" alt="ブラウザの HTML には伏せた文字だけを書く。押されたらサーバに取りに行き、サーバは権限を確かめて記録してから、見てよい人にだけ値を返す。だめなら 403 で伏せたまま。" width="960" height="300" loading="lazy"></div>
+<pre><code>&lt;span data-maskview data-maskview-src="/api/patients/12345/tel" data-maskview-label="電話番号"&gt;●●●-●●●●-1234&lt;/span&gt;</code></pre>
+<ul>
+  <li>要求には <code>X-Requested-With: MaskView</code> ヘッダが付きます。サーバ側でこれを確かめると、別のサイトから読み込まれるのを防ぎやすくなります。</li>
+  <li>Cookie は同じオリジンにだけ送ります（<code>credentials: 'same-origin'</code>）。キャッシュは使いません（<code>cache: 'no-store'</code>）。</li>
+  <li>2xx 以外の応答や、ログイン画面への転送（リダイレクト）は失敗として扱い、伏せたままにします。</li>
+  <li>既定では、同じオリジンの http(s) の URL だけを取りに行きます。</li>
+  <li>伏せ直したら、取り寄せた値は手元に残しません。</li>
+</ul>
+<h3>見本サーバを動かす</h3>
+<p>権限の確認と閲覧記録まで含めた見本（Node.js、依存なし）がリポジトリに入っています。</p>
+<pre><code>git clone https://github.com/monou-jp/maskview.git
+cd maskview
+npm run example         <span class="c"># → http://localhost:3000/</span></code></pre>
+<p>役割（医師・受付・見学者）を切り替えると、見られる項目が変わり、サーバのコンソールに閲覧記録が出ます。</p>
+<figure><figcaption>見本サーバ（「受付」の役割で、氏名は表示でき、住所は断られた状態）</figcaption><div class="shot"><img src="img/example-server.png" alt="見本サーバの画面。受付の役割では氏名が表示され、住所は取得に失敗して赤い下線になっている" width="1000" height="640" loading="lazy"></div></figure>
+
+<h2 id="notes"><small>Notes</small>注意点</h2>
+<div class="note"><strong>ふつうの使い方は「のぞき見対策」です。</strong> 実際の値は HTML に含まれるため、ソース表示や開発者ツールでは見えます。見せてはいけない人から守る用途には、<a href="#server">サーバから取り寄せる方式</a>を使い、<strong>サーバ側で権限を確かめて</strong>ください。</div>
+<ul>
+  <li>閲覧記録を証跡にする場合は、<code>onReveal</code> ではなく、<code>data-maskview-src</code> の URL を処理するサーバ側で記録してください。ブラウザ側の記録は止められます。</li>
+  <li>中身は文字だけの要素に使ってください。リンクやアイコンは文字に置き換わります。</li>
+  <li>JavaScript が無効な環境では、値がそのまま表示されます。</li>
+  <li>画面の録画・画面写真・肩越しの撮影を完全に防ぐものではありません。表示している間は、ふつうに見えます。</li>
+</ul>
+
+<h2 id="faq"><small>FAQ</small>よくある質問</h2>
+<details><summary>個人情報保護の対策として、これだけで十分ですか？</summary><p>いいえ。MaskView は画面ののぞき見を減らすための道具です。アクセス権限の管理・通信の暗号化・記録の保管などは、システム側で行ってください。サーバ方式を使えば、権限の確認と記録をサーバ側に集められます。</p></details>
+<details><summary>React や Vue と一緒に使えますか？</summary><p>使えます。要素の中身が書き換わると、新しい値を伏せ直します。中身は文字だけにしてください（要素の中に別の要素を入れない）。</p></details>
+<details><summary>表示する時間を項目ごとに変えられますか？</summary><p><code>data-maskview-seconds="30"</code> のように指定できます。<code>0</code> にすると自動では伏せません。</p></details>
+<details><summary>伏せ字を「*」にしたい</summary><p><code>window.MASKVIEW_CONFIG = { char: '*' }</code> と書いてください。</p></details>
+<details><summary>Content-Security-Policy で inline の style を禁止しています</summary><p>MaskView は小さな <code>&lt;style&gt;</code> を追加します。<code>&lt;script src="maskview.js" nonce="..."&gt;</code> のように nonce を付けて読み込めば、同じ nonce を自動で使います。設定の <code>nonce</code> でも指定できます。</p></details>
+<details><summary>ローカルで docs/index.html を開くと、取り寄せの例が失敗します</summary><p>ブラウザは <code>file://</code> からの取り寄せを許しません。<code>npx serve docs</code> などで簡易サーバを立てて開いてください。</p></details>
+
+<h2 id="env"><small>Requirements</small>動作環境</h2>
+<p>Chrome・Edge・Firefox・Safari の最近の版を想定しています。Internet Explorer では動きません。動作確認は Chromium と jsdom（自動テスト）で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
+
+</main>
+</div>
+
+<footer class="w">
+  <p>MaskView — BSD 3-Clause License ／ 制作: <a href="https://monou.jp">門王</a> ／ <a href="https://github.com/monou-jp/maskview">GitHub</a> ／ <a href="https://github.com/monou-jp/maskview/blob/main/CHANGELOG.md">変更履歴</a></p>
+  <p>写真: <a href="https://unsplash.com/photos/nMyM7fxpokE">Martha Dominguez de Gouveia</a>、<a href="https://unsplash.com/photos/Li6MH3rfyPo">Bluestonex</a>、<a href="https://unsplash.com/photos/hcjoTJMWCzs">Bluestonex</a>、<a href="https://unsplash.com/photos/dz2ApK93Idc">Fiqih Alfarish</a>（<a href="https://unsplash.com/license">Unsplash License</a>）</p>
+</footer>
+</body>
+</html>

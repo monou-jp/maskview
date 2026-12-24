@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI',Meiryo,sans-serif"><title>サーバから取り寄せる方式: HTML には伏せた文字だけを置き、押されたらサーバが権限を確かめ、記録してから値を返す</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b5c7a"/></marker></defs>
+<rect width="960" height="300" fill="#fff"/>
+<!-- browser -->
+<rect x="10" y="10" width="330" height="280" rx="12" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+<text x="30" y="44" font-size="20" font-weight="700" fill="#1b2a36">ブラウザ</text>
+<rect x="30" y="62" width="290" height="82" rx="8" fill="#fff" stroke="#d3dbe2"/>
+<text x="44" y="88" font-size="14" fill="#526371">HTML に書くのは伏せた文字だけ</text>
+<text x="44" y="120" font-size="18" fill="#1b2a36" font-family="Consolas,Menlo,monospace">見●●● ●●●-●●●●-1234</text>
+<rect x="30" y="160" width="290" height="110" rx="8" fill="#fff1c2" stroke="#e5c55a"/>
+<text x="44" y="188" font-size="14" fill="#526371">押したときだけ取り寄せて表示</text>
+<text x="44" y="222" font-size="18" fill="#1b2a36" font-family="Consolas,Menlo,monospace">見本 太郎</text>
+<text x="44" y="254" font-size="14" fill="#526371">数秒後に伏せ、値は手元に残さない</text>
+<!-- arrows -->
+<line x1="352" y1="110" x2="606" y2="110" stroke="#0b5c7a" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="479" y="96" text-anchor="middle" font-size="15" fill="#1b2a36">① 押されたら取りに行く</text>
+<text x="479" y="136" text-anchor="middle" font-size="13" fill="#526371" font-family="Consolas,Menlo,monospace">GET /api/patients/1/name</text>
+<line x1="606" y1="215" x2="352" y2="215" stroke="#0b5c7a" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="479" y="201" text-anchor="middle" font-size="15" fill="#1b2a36">③ 見てよい人にだけ値を返す</text>
+<text x="479" y="241" text-anchor="middle" font-size="13" fill="#526371">だめなら 403（伏せたまま）</text>
+<!-- server -->
+<rect x="620" y="10" width="330" height="280" rx="12" fill="#16222c"/>
+<text x="640" y="44" font-size="20" font-weight="700" fill="#fff">サーバ</text>
+<rect x="640" y="62" width="290" height="96" rx="8" fill="#22313d"/>
+<text x="656" y="90" font-size="16" font-weight="700" fill="#fff">② 権限を確かめる</text>
+<text x="656" y="118" font-size="14" fill="#c9d4dc">ログイン中の人が、この項目を</text>
+<text x="656" y="140" font-size="14" fill="#c9d4dc">見てよいかを判断する</text>
+<rect x="640" y="172" width="290" height="98" rx="8" fill="#22313d"/>
+<text x="656" y="200" font-size="16" font-weight="700" fill="#fff">記録する</text>
+<text x="656" y="228" font-size="14" fill="#c9d4dc">誰が・いつ・誰の何を見たか。</text>
+<text x="656" y="250" font-size="14" fill="#c9d4dc">ブラウザ側と違い止められない</text>
+</svg>

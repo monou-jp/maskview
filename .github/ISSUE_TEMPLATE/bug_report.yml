@@ -1,0 +1,40 @@
+name: 不具合の報告
+description: 思ったとおりに動かないとき
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **脆弱性は、ここに書かずに [SECURITY.md](https://github.com/monou-jp/maskview/blob/main/SECURITY.md) の方法で連絡してください。**
+        実在の個人情報は書かないでください（例には「見本 太郎」「example.jp」などを使ってください）。
+  - type: input
+    id: version
+    attributes:
+      label: MaskView の版
+      placeholder: 1.1.0
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: ブラウザと OS
+      placeholder: Chrome 130 / Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 起きたこと
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待した動き
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 再現できる HTML
+      render: html
